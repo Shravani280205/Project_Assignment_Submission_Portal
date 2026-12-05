@@ -1,0 +1,222 @@
+<!-- <!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Online Assignment Portal</title>
+        <link rel="stylesheet" href="({ url_for('static', filename='css/style.css')})">
+    </head>
+    <body>
+        <div class="container">
+            <h1>
+                Online Assignment Submission and Evaluation Portal
+            </h1>
+            <p class="subtitle">
+                Submit assignment, manager classrooms, 
+                and track your academic progress.
+            </p>
+            <div class="home-buttons">
+                <a href="/register" class="main-button">Create Account</a>
+                <a href="/login" class="admin-button">Login</a>
+            </div>
+
+        </div>
+    </body>
+</html> -->
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Assignment Portal</title>
+    <link rel="stylesheet" href="D:\Project\Online Assignment Submission and Evaluation Portal\Templates\css\style.css">
+</head>
+<body>
+    <!-- Landing Page (shown when logged out) -->
+    <div id="landingView" class="container home-container">
+        <h1>Online Assignment Submission and Evaluation Portal</h1>
+        <p class="subtitle">
+            Submit assignments, manage classrooms, and track your academic progress.
+        </p>
+
+        <div class="home-buttons">
+            <a href="register.html" class="main-button">Create Account</a>
+            <a href="login.html" class="admin-button">Login</a>
+        </div>
+    </div>
+
+    <!-- Dashboard (shown when logged in) -->
+    <div id="dashboardView" class="container dashboard-container hidden">
+        <div class="dashboard-header">
+            <div>
+                <h1 id="dashboardTitle">Dashboard</h1>
+                <p class="subtitle" id="userInfo"></p>
+            </div>
+            <button id="logoutBtn" class="admin-button logout-btn">Logout</button>
+        </div>
+
+        <!-- Student Dashboard -->
+        <div id="studentDashboard" class="hidden">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span class="stat-label">Enrolled Classrooms</span>
+                    <strong class="stat-value" id="studentClassCount">0</strong>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">Pending Assignments</span>
+                    <strong class="stat-value" id="studentPendingCount">0</strong>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">Submitted</span>
+                    <strong class="stat-value" id="studentSubmittedCount">0</strong>
+                </div>
+            </div>
+
+            <div class="dashboard-section">
+                <h2>Join a Classroom</h2>
+                <form id="joinClassForm" class="inline-form">
+                    <input type="text" id="classCodeInput" placeholder="Enter 6-character class code" required>
+                    <button type="submit" class="main-button">Join</button>
+                </form>
+                <div class="warning-message" id="joinMsg"></div>
+            </div>
+
+            <div class="dashboard-section">
+                <h2>My Classrooms</h2>
+                <div id="studentClassList" class="card-list"></div>
+            </div>
+        </div>
+
+        <!-- Teacher Dashboard -->
+        <div id="teacherDashboard" class="hidden">
+            <div class="dashboard-section">
+                <h2>Create Classroom</h2>
+                <form id="createClassForm" class="inline-form">
+                    <input type="text" id="classNameInput" placeholder="Classroom name" required>
+                    <button type="submit" class="main-button">Create</button>
+                </form>
+            </div>
+
+            <div class="dashboard-section">
+                <h2>My Classrooms</h2>
+                <div id="teacherClassList" class="card-list"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const currentUser = JSON.parse(localStorage.getItem("current_user") || "null");
+        const landingView = document.getElementById("landingView");
+        const dashboardView = document.getElementById("dashboardView");
+
+        if (currentUser) {
+            landingView.classList.add("hidden");
+            dashboardView.classList.remove("hidden");
+
+            document.getElementById("userInfo").textContent =
+                currentUser.firstName + " " + currentUser.lastName + " (" + currentUser.role + ")";
+
+            if (currentUser.role === "student") {
+                document.getElementById("dashboardTitle").textContent = "Student Dashboard";
+                document.getElementById("studentDashboard").classList.remove("hidden");
+                renderStudentClasses();
+            } else if (currentUser.role === "teacher") {
+                document.getElementById("dashboardTitle").textContent = "Teacher Dashboard";
+                document.getElementById("teacherDashboard").classList.remove("hidden");
+                renderTeacherClasses();
+            }
+        }
+
+        document.getElementById("logoutBtn").addEventListener("click", () => {
+            localStorage.removeItem("current_user");
+            window.location.href = "login.html";
+        });
+
+        function renderStudentClasses() {
+            const enrollments = JSON.parse(localStorage.getItem("portal_enrollments") || "[]")
+                .filter((e) => e.studentEmail === currentUser.email);
+            const classrooms = JSON.parse(localStorage.getItem("portal_classrooms") || "[]");
+            const list = document.getElementById("studentClassList");
+
+            document.getElementById("studentClassCount").textContent = enrollments.length;
+
+            if (enrollments.length === 0) {
+                list.innerHTML = "<p class='empty-text'>No classrooms joined yet.</p>";
+                return;
+            }
+
+            list.innerHTML = enrollments.map((e) => {
+                const cls = classrooms.find((c) => c.code === e.code);
+                return cls
+                    ? `<div class="item-card"><strong>${cls.name}</strong><span>Code: ${cls.code}</span></div>`
+                    : "";
+            }).join("");
+        }
+
+        function renderTeacherClasses() {
+            const classrooms = JSON.parse(localStorage.getItem("portal_classrooms") || "[]")
+                .filter((c) => c.teacherEmail === currentUser.email);
+            const list = document.getElementById("teacherClassList");
+
+            if (classrooms.length === 0) {
+                list.innerHTML = "<p class='empty-text'>No classrooms created yet.</p>";
+                return;
+            }
+
+            list.innerHTML = classrooms.map(
+                (c) => `<div class="item-card"><strong>${c.name}</strong><span>Class Code: ${c.code}</span></div>`
+            ).join("");
+        }
+
+        const joinForm = document.getElementById("joinClassForm");
+        if (joinForm) {
+            joinForm.addEventListener("submit", (e) => {
+                e.preventDefault();
+                const code = document.getElementById("classCodeInput").value.trim().toUpperCase();
+                const joinMsg = document.getElementById("joinMsg");
+                const classrooms = JSON.parse(localStorage.getItem("portal_classrooms") || "[]");
+                const enrollments = JSON.parse(localStorage.getItem("portal_enrollments") || "[]");
+
+                const found = classrooms.find((c) => c.code === code);
+                if (!found) {
+                    joinMsg.classList.remove("success-message");
+                    joinMsg.textContent = "Warning: Classroom code not found.";
+                    return;
+                }
+
+                if (enrollments.some((en) => en.studentEmail === currentUser.email && en.code === code)) {
+                    joinMsg.classList.remove("success-message");
+                    joinMsg.textContent = "You are already enrolled in this classroom.";
+                    return;
+                }
+
+                enrollments.push({ studentEmail: currentUser.email, code });
+                localStorage.setItem("portal_enrollments", JSON.stringify(enrollments));
+                joinMsg.classList.add("success-message");
+                joinMsg.textContent = "Joined " + found.name + "!";
+                document.getElementById("classCodeInput").value = "";
+                renderStudentClasses();
+            });
+        }
+
+        const createForm = document.getElementById("createClassForm");
+        if (createForm) {
+            createForm.addEventListener("submit", (e) => {
+                e.preventDefault();
+                const name = document.getElementById("classNameInput").value.trim();
+                if (!name) return;
+
+                const code = Math.random().toString(36).substring(2, 8).toUpperCase();
+                const classrooms = JSON.parse(localStorage.getItem("portal_classrooms") || "[]");
+                classrooms.push({ name, code, teacherEmail: currentUser.email });
+                localStorage.setItem("portal_classrooms", JSON.stringify(classrooms));
+
+                document.getElementById("classNameInput").value = "";
+                renderTeacherClasses();
+            });
+        }
+    </script>
+</body>
+</html>

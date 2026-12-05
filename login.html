@@ -1,0 +1,151 @@
+<!-- <!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+        <title>
+            Login
+        </title>
+
+        <link rel="stylesheet" href="({ url_for('static', filename='css/style.css')})">
+    </head>
+    <body>
+        <div calss="container">
+            <h1>
+                Login
+            </h1>
+            <form action="/login" method="POST">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" name="email"
+                     placeholder="Enter your email" required>
+
+                <br><br>
+
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password"
+                      placeholder="Enter your password" required>
+
+                <br><br>
+
+                 <button type="submit" class="main-button">Login</button>
+
+              </form>
+            
+            <p>Don't have an account? <a href="/register">Register</a></p>
+
+        </div>
+    </body>
+</html> -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <link rel="stylesheet" href="D:\Project\Online Assignment Submission and Evaluation Portal\Templates\css\style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Login</h1>
+        <p class="subtitle">Online Assignment Submission and Evaluation Portal</p>
+
+        <form id="loginForm" novalidate>
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="Enter your email"
+                    autocomplete="email"
+                    required
+                >
+                <div class="warning-message" id="loginEmailError"></div>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="Enter your password"
+                    autocomplete="current-password"
+                    required
+                >
+                <div class="warning-message" id="loginPasswordError"></div>
+            </div>
+
+            <div class="warning-message" id="loginStatus"></div>
+
+            <button type="submit" class="main-button">Login</button>
+        </form>
+
+        <p class="bottom-text">
+            Don't have an account? <a href="register.html">Register</a>
+        </p>
+        <p class="bottom-text">
+            <a href="home.html">Back to Home</a>
+        </p>
+    </div>
+
+    <script>
+        const loginForm = document.getElementById("loginForm");
+        const loginEmail = document.getElementById("email");
+        const loginPassword = document.getElementById("password");
+        const loginStatus = document.getElementById("loginStatus");
+
+        loginForm.addEventListener("submit", function (event) {
+            event.preventDefault();
+
+            const emailVal = loginEmail.value.trim();
+            const passVal = loginPassword.value;
+
+            document.getElementById("loginEmailError").textContent = "";
+            document.getElementById("loginPasswordError").textContent = "";
+            loginStatus.textContent = "";
+            loginStatus.classList.remove("success-message");
+            loginEmail.classList.remove("invalid");
+            loginPassword.classList.remove("invalid");
+
+            let valid = true;
+
+            if (emailVal === "") {
+                loginEmail.classList.add("invalid");
+                document.getElementById("loginEmailError").textContent = "Email address is required.";
+                valid = false;
+            }
+
+            if (passVal === "") {
+                loginPassword.classList.add("invalid");
+                document.getElementById("loginPasswordError").textContent = "Password is required.";
+                valid = false;
+            }
+
+            if (!valid) return;
+
+            const users = JSON.parse(localStorage.getItem("portal_users") || "[]");
+            const matchedUser = users.find(
+                (u) => u.email.toLowerCase() === emailVal.toLowerCase() && u.password === passVal
+            );
+
+            if (!matchedUser) {
+                loginStatus.textContent = "Warning: Invalid email or password.";
+                return;
+            }
+
+            localStorage.setItem("current_user", JSON.stringify(matchedUser));
+
+            loginStatus.classList.add("success-message");
+            loginStatus.textContent =
+                "Welcome, " + matchedUser.firstName + " (" + matchedUser.role + ")! Redirecting...";
+
+            setTimeout(() => {
+                window.location.href = "home.html";
+            }, 600);
+        });
+    </script>
+</body>
+</html>
