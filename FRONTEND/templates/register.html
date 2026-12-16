@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block css %}<link rel="stylesheet" href="{{ url_for('static', filename='css/auth.css') }}">{% endblock %}
+{% block js %}<script src="{{ url_for('static', filename='js/validation.js') }}"></script>{% endblock %}
+{% block content %}
+<main class="auth-layout">
+    <section class="auth-intro"><span>GET STARTED</span><h1>Start your<br>MCA journey.</h1><p>Create an academic account for the first-year MCA portal.</p></section>
+    <section class="form-panel">
+        <h2>Create an account</h2>
+        
+        <p>Use your institutional email address to register.</p>
+        <form method="POST" id="registerForm">
+            <label>Role</label><select name="role" required><option value="student">Student</option><option value="teacher">Teacher</option></select>
+            <label>Full name</label><input type="text" name="name" placeholder="e.g. Aditi Sharma" minlength="2" required>
+            <label>Institutional email</label><input type="email" name="email" placeholder="you@campus.edu.in" required>
+            <label>Password</label><input type="password" id="password" name="password" placeholder="At least 8 characters" minlength="8" required>
+            <small id="passwordHelp">Use at least 8 characters.</small>
+            <label>Confirm password</label><input type="password" id="confirm" name="confirm" placeholder="Re-enter your password" required>
+            <p id="errorText" class="error"></p>
+            <button class="button" type="submit">Create account →</button>
+        </form>
+        <hr><p>Already registered? <a href="/login">Log in</a></p>
+    </section>
+</main>
+{% endblock %}

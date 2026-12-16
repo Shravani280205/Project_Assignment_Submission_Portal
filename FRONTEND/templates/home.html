@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block css %}<link rel="stylesheet" href="{{ url_for('static', filename='css/home.css') }}">{% endblock %}
+{% block content %}
+<section class="hero">
+    <span class="eyebrow">MASTER OF COMPUTER APPLICATIONS / YEAR 1</span>
+    <h1>Your first MCA year,<br>in one place.</h1>
+    <p>Manage DSA, Python, ADBMS, and Networking Technology coursework, from deadlines to feedback.</p>
+    <a class="button" href="/login">Log in to your workspace →</a>
+    <a class="button light" href="/register">Create an account</a>
+</section>
+<section class="role-section">
+    <h2>Find your workspace</h2>
+    <div class="cards three">
+        <article class="card"><span>01</span><h3>Student</h3><p>Join classes, submit work, and track your marks.</p></article>
+        <article class="card"><span>02</span><h3>Teacher</h3><p>Manage coursework, submissions, and evaluations.</p></article>
+        <article class="card"><span>03</span><h3>Admin</h3><p>Manage accounts and monitor program progress.</p></article>
+    </div>
+</section>
+<footer>MCA Studio <span>Master of Computer Applications / Academic workspace</span></footer>
+{% endblock %}

@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block css %}<link rel="stylesheet" href="{{ url_for('static', filename='css/forms.css') }}">{% endblock %}
+{% block content %}<main class="simple-page"><section class="panel form-panel"><h1>Notice management</h1><p>Notices appear in the continuously moving announcement ticker.</p>
+<form method="POST"><label>Announcement message</label><textarea name="message" maxlength="500" rows="3" required></textarea><button class="button">Publish notice</button></form>
+<hr><h2>Published notices</h2>{% for n in rows %}<div class="notice-row"><span>{{ n.message }}</span><form method="POST" action="/notice/delete/{{ n.id }}"><button class="danger">Delete</button></form></div>{% else %}<p>No notices yet.</p>{% endfor %}
+</section></main>{% endblock %}

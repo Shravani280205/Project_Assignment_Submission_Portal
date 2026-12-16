@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block css %}<link rel="stylesheet" href="{{ url_for('static', filename='css/forms.css') }}">{% endblock %}
+{% block content %}<main class="simple-page"><h1>Monthly report</h1><p>Submission summary for your account.</p>
+<div class="cards four"><article class="stat"><small>Submissions</small><h2>{{ report.total or 0 }}</h2></article><article class="stat"><small>On time</small><h2>{{ report.on_time or 0 }}</h2></article><article class="stat"><small>Late</small><h2>{{ report.late or 0 }}</h2></article><article class="stat"><small>Average score</small><h2>{{ '%.1f'|format(report.average_score or 0) }}%</h2></article></div>
+</main>{% endblock %}

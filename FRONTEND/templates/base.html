@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MCA Studio</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/common.css') }}">
+    {% block css %}{% endblock %}
+</head>
+<body>
+<header class="topbar">
+    <a class="brand" href="/"><span class="brand-icon">M</span><span><b>MCA Studio</b><small>ACADEMIC WORKSPACE</small></span></a>
+    <nav>
+        <a href="/">Home</a>
+        {% if session.get('user_id') %}
+            <a href="/dashboard">Dashboard</a>
+            <a href="/logout">Log out</a>
+        {% else %}
+            <a href="/login">Log in</a><a class="nav-primary" href="/register">Register</a>
+        {% endif %}
+    </nav>
+</header>
+
+{% if notices is defined and notices %}
+<div class="ticker">
+    <strong>Announcement</strong>
+    <div class="ticker-window"><div class="ticker-track">
+        {% for notice in notices %}<span>{{ notice.message }}</span>{% endfor %}
+        {% for notice in notices %}<span>{{ notice.message }}</span>{% endfor %}
+    </div></div>
+</div>
+{% endif %}
+
+{% with messages = get_flashed_messages() %}
+    {% if messages %}<div class="flash-area">{% for message in messages %}<p class="flash">{{ message }}</p>{% endfor %}</div>{% endif %}
+{% endwith %}
+
+{% block content %}{% endblock %}
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+{% block js %}{% endblock %}
+</body>
+</html>

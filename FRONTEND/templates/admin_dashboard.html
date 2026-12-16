@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block css %}<link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">{% endblock %}
+{% block content %}
+<div class="workspace"><aside class="sidebar"><div class="side-brand">M MCA Studio<small>ADMIN PORTAL</small></div><p>WORKSPACE</p><a class="active" href="/admin">Dashboard</a><a href="/notices">Notice management</a><a href="/monthly-report">Monthly report</a><a href="/logout">Log out</a></aside>
+<main class="main-area"><div class="page-top">MCA PROGRAM / Year 1 <span>{{ session.get('name') }}</span></div><h1>Admin dashboard</h1><p class="muted">Monitor coursework and academic participation.</p>
+<div class="cards four"><article class="stat"><small>Student accounts</small><h2>{{ counts.get('student',0) }}</h2></article><article class="stat"><small>Teacher accounts</small><h2>{{ counts.get('teacher',0) }}</h2></article><article class="stat"><small>Admin accounts</small><h2>{{ counts.get('admin',0) }}</h2></article><article class="stat"><small>Classrooms</small><h2>{{ classes }}</h2></article></div>
+<section class="panel"><h2>Announcement management</h2><p>Add notices to the continuous scrolling ticker at the top of the home page.</p><a class="button" href="/notices">Manage announcements</a></section>
+<section class="panel"><h2>Recent notices</h2>{% for n in notices %}<p>{{ n.message }}</p>{% else %}<p>No notices added.</p>{% endfor %}</section>
+</main></div>
+{% endblock %}

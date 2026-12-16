@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block css %}<link rel="stylesheet" href="{{ url_for('static', filename='css/teacher.css') }}">{% endblock %}
+{% block content %}
+<div class="workspace"><aside class="sidebar"><div class="side-brand">M MCA Studio<small>TEACHER PORTAL</small></div><p>WORKSPACE</p><a class="active" href="/teacher">Dashboard</a><a href="/classroom/create">Create classroom</a><a href="/assignment/create">Create assignment</a><a href="/evaluations">Evaluation & feedback</a><a href="/monthly-report">Monthly report</a><a href="/logout">Log out</a></aside>
+<main class="main-area"><div class="page-top">MCA PROGRAM / Year 1 <span>{{ session.get('name') }}</span></div><h1>Teacher dashboard</h1><p class="muted">Manage your classrooms and assignments.</p>
+<div class="cards two"><article class="stat"><small>My classrooms</small><h2>{{ classrooms|length }}</h2></article><article class="stat"><small>Assignments created</small><h2>{{ assignments|length }}</h2></article></div>
+<section class="panel"><h2>Classrooms</h2><table><tr><th>Classroom</th><th>Course code</th><th>Join code</th></tr>{% for c in classrooms %}<tr><td>{{ c.name }}</td><td>{{ c.course_code }}</td><td>{{ c.join_code }}</td></tr>{% else %}<tr><td colspan="3">No classrooms created.</td></tr>{% endfor %}</table><a class="button" href="/classroom/create">Create classroom</a></section>
+<section class="panel"><h2>Assignments</h2><table><tr><th>Title</th><th>Deadline</th><th>Maximum marks</th></tr>{% for a in assignments %}<tr><td>{{ a.title }}</td><td>{{ a.deadline }}</td><td>{{ a.max_marks }}</td></tr>{% else %}<tr><td colspan="3">No assignments published.</td></tr>{% endfor %}</table><a class="button" href="/assignment/create">New assignment</a></section>
+</main></div>
+{% endblock %}

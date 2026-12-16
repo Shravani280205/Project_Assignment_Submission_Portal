@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block css %}<link rel="stylesheet" href="{{ url_for('static', filename='css/student.css') }}">{% endblock %}
+{% block content %}
+<div class="workspace">
+<aside class="sidebar"><div class="side-brand">M MCA Studio<small>STUDENT PORTAL</small></div><p>WORKSPACE</p>
+<a class="active" href="/student">Dashboard</a><a href="/classroom/join">Join classroom</a><a href="/monthly-report">Monthly report</a><a href="/logout">Log out</a></aside>
+<main class="main-area"><div class="page-top">MCA PROGRAM / Year 1 <span>{{ session.get('name') }}</span></div>
+<h1>Student dashboard</h1><p class="muted">Year 1 / Personal workspace</p>
+<section class="welcome"><small>STUDENT WORKSPACE</small><h2>Welcome, {{ session.get('name') }}.</h2><p>Your assignments and deadlines are shown below.</p></section>
+<div class="cards four"><article class="stat"><small>Classrooms</small><h2>{{ classes }}</h2></article><article class="stat"><small>Assignments</small><h2>{{ assignments|length }}</h2></article><article class="stat"><small>Year</small><h2>01</h2></article><article class="stat"><small>Program</small><h2>MCA</h2></article></div>
+<section class="panel"><h2>Assignments</h2>
+<table><tr><th>Assignment</th><th>Classroom</th><th>Due date</th><th>Action</th></tr>
+{% for a in assignments %}<tr><td>{{ a.title }}</td><td>{{ a.classroom }}</td><td>{{ a.deadline }}</td><td><a href="/submit/{{ a.id }}">Submit work</a></td></tr>{% else %}<tr><td colspan="4">No assignments yet. Join a classroom using the code from your teacher.</td></tr>{% endfor %}
+</table></section></main></div>
+{% endblock %}

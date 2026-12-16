@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block css %}<link rel="stylesheet" href="{{ url_for('static', filename='css/forms.css') }}">{% endblock %}
+{% block content %}<main class="simple-page"><section class="panel"><h1>Evaluation & feedback</h1><p>Review student submissions and publish marks.</p>
+<table><tr><th>Student</th><th>Assignment</th><th>File</th><th>Status</th><th>Action</th></tr>
+{% for r in rows %}<tr><td>{{ r.student }}</td><td>{{ r.title }}</td><td><a href="/uploads/{{ r.file_name }}">Download</a></td><td>{{ 'Evaluated' if r.marks is not none else 'To evaluate' }}</td><td><a href="/evaluate/{{ r.id }}">Evaluate</a></td></tr>{% else %}<tr><td colspan="5">No submissions received.</td></tr>{% endfor %}
+</table></section></main>{% endblock %}

@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block css %}<link rel="stylesheet" href="{{ url_for('static', filename='css/auth.css') }}">{% endblock %}
+{% block content %}
+<main class="auth-layout">
+    <section class="auth-intro"><span>STUDENT / TEACHER / ADMIN WORKSPACE</span><h1>Own your<br>coursework.</h1><p>Keep deadlines, submissions, and feedback in one place.</p></section>
+    <section class="form-panel">
+        <h2>Log in</h2><p>Use your institutional credentials to access your workspace.</p>
+        <form method="POST">
+            <label>Role</label>
+            <select name="role" required><option value="student">Student</option><option value="teacher">Teacher</option><option value="admin">Admin</option></select>
+            <label>Institutional email</label><input type="email" name="email" placeholder="you@campus.edu.in" required>
+            <label>Password</label><input type="password" name="password" required>
+            <button class="button" type="submit">Log in →</button>
+        </form>
+        <hr><p>New to MCA Studio? <a href="/register">Create an account</a></p>
+    </section>
+</main>
+{% endblock %}

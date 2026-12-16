@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block css %}<link rel="stylesheet" href="{{ url_for('static', filename='css/forms.css') }}">{% endblock %}
+{% block content %}<main class="simple-page"><section class="panel form-panel"><h1>New assignment</h1><p>Set instructions, maximum marks, and the submission deadline.</p>
+<form method="POST" enctype="multipart/form-data">
+<label>Classroom</label><select name="classroom_id" required>{% for c in classrooms %}<option value="{{ c.id }}">{{ c.name }}</option>{% endfor %}</select>
+<label>Assignment title</label><input type="text" name="title" required>
+<label>Description</label><textarea name="description" rows="4"></textarea>
+<label>Instructions</label><textarea name="instructions" rows="4"></textarea>
+<label>Deadline</label><input type="datetime-local" name="deadline" required>
+<label>Maximum marks</label><input type="number" name="max_marks" required>
+
+<button class="button" type="submit">Publish assignment</button>
+</form></section></main>{% endblock %}

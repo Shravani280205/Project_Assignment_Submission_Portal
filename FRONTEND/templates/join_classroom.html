@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block css %}<link rel="stylesheet" href="{{ url_for('static', filename='css/forms.css') }}">{% endblock %}
+{% block content %}<main class="simple-page"><section class="panel form-panel"><h1>Join classroom</h1><p>Ask your teacher for the six-character classroom code.</p>
+<form method="POST" enctype="multipart/form-data">
+<label>Classroom code</label><input type="text" name="join_code" required>
+
+<button class="button" type="submit">Join classroom</button>
+</form></section></main>{% endblock %}

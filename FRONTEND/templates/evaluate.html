@@ -1,0 +1,4 @@
+{% extends "base.html" %}
+{% block css %}<link rel="stylesheet" href="{{ url_for('static', filename='css/forms.css') }}">{% endblock %}
+{% block content %}<main class="simple-page"><section class="panel form-panel"><h1>Evaluate submission</h1><p>{{ row.student }} / {{ row.title }}</p><p><a href="/uploads/{{ row.file_name }}">Download submitted file</a></p>
+<form method="POST"><label>Marks out of {{ row.max_marks }}</label><input type="number" name="marks" min="0" max="{{ row.max_marks }}" required value="{{ row.marks or '' }}"><label>Feedback</label><textarea name="feedback" rows="5">{{ row.feedback or '' }}</textarea><button class="button">Publish feedback</button></form></section></main>{% endblock %}
